@@ -1,15 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useState } from "react";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import SectionHeader from "@/components/ui/SectionHeader";
+import RevealWrapper from "@/components/ui/RevealWrapper";
 
 const USE_SUPABASE = isSupabaseConfigured;
 
-export default function RsvpSection() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+const inputClass = "w-full bg-card border border-line text-ink placeholder:text-faint focus:border-rose outline-none rounded-sm px-4 py-3 text-sm transition-colors";
 
+export default function RsvpSection() {
   const [form, setForm] = useState({ name: "", attendance: "yes", count: "1", meal: "yes" });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -43,106 +43,89 @@ export default function RsvpSection() {
 
   if (submitted) {
     return (
-      <section className="bg-white py-16">
-        <div className="section-wrapper text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="py-12"
-          >
+      <section className="bg-paper py-16 px-6">
+        <div className="max-w-sm mx-auto text-center">
+          <SectionHeader en="RSVP" ko="참석 의사" />
+          <div className="mt-12 py-8">
             <p className="text-4xl mb-4">✅</p>
-            <p className="text-wedding-text text-lg font-medium">접수되었습니다</p>
-            <p className="text-wedding-text/60 text-sm mt-2">
-              참석해 주셔서 감사합니다 💐
-            </p>
-          </motion.div>
+            <p className="font-serif text-ink-bright text-lg tracking-wide">접수되었습니다</p>
+            <p className="text-soft text-sm mt-2">참석해 주셔서 감사합니다 💐</p>
+          </div>
         </div>
       </section>
     );
   }
 
   return (
-    <section ref={ref} className="bg-white py-16">
-      <div className="section-wrapper">
-        <motion.h2
-          className="text-primary text-2xl mb-8 text-center font-light tracking-widest"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          RSVP
-        </motion.h2>
+    <section className="bg-paper py-16 px-6">
+      <div className="max-w-sm mx-auto">
+        <SectionHeader en="RSVP" ko="참석 의사" />
 
-        <motion.form
-          onSubmit={handleSubmit}
-          className="space-y-5"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
-          <div>
-            <label className="block text-sm text-wedding-text/70 mb-1">성함</label>
-            <input
-              type="text"
-              required
-              value={form.name}
-              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              className="w-full border border-primary/30 rounded-xl px-4 py-3 text-wedding-text focus:outline-none focus:border-primary transition-colors"
-              placeholder="홍길동"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm text-wedding-text/70 mb-2">참석 여부</label>
-            <div className="flex gap-3">
-              {[
-                { value: "yes", label: "참석" },
-                { value: "no", label: "불참" },
-              ].map(({ value, label }) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setForm((f) => ({ ...f, attendance: value }))}
-                  className={`flex-1 py-3 rounded-xl border text-sm transition-all ${
-                    form.attendance === value
-                      ? "bg-primary border-primary text-white"
-                      : "border-primary/30 text-wedding-text/70"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {form.attendance === "yes" && (
+        <RevealWrapper delay={1} className="mt-8">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm text-wedding-text/70 mb-1">참석 인원</label>
-              <select
-                value={form.count}
-                onChange={(e) => setForm((f) => ({ ...f, count: e.target.value }))}
-                className="w-full border border-primary/30 rounded-xl px-4 py-3 text-wedding-text focus:outline-none focus:border-primary transition-colors"
-              >
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <option key={n} value={String(n)}>
-                    {n}명
-                  </option>
-                ))}
-              </select>
+              <label className="block text-xs text-soft mb-1 tracking-wider">성함</label>
+              <input
+                type="text"
+                required
+                value={form.name}
+                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                className={inputClass}
+                placeholder="홍길동"
+              />
             </div>
-          )}
 
-          {error && <p className="text-red-400 text-xs px-1">{error}</p>}
+            <div>
+              <label className="block text-xs text-soft mb-2 tracking-wider">참석 여부</label>
+              <div className="flex gap-3">
+                {[
+                  { value: "yes", label: "참석" },
+                  { value: "no", label: "불참" },
+                ].map(({ value, label }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setForm((f) => ({ ...f, attendance: value }))}
+                    className={`flex-1 py-3 rounded-sm border text-sm transition-all tracking-widest ${
+                      form.attendance === value
+                        ? "bg-rose border-rose text-card"
+                        : "border-line text-soft hover:border-rose hover:text-rose"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full bg-primary text-white py-4 rounded-xl font-medium shadow hover:shadow-md transition-all disabled:opacity-60"
-          >
-            {submitting ? "접수 중..." : "참석 의사 전달하기 💌"}
-          </button>
-        </motion.form>
+            {form.attendance === "yes" && (
+              <div>
+                <label className="block text-xs text-soft mb-1 tracking-wider">참석 인원</label>
+                <select
+                  value={form.count}
+                  onChange={(e) => setForm((f) => ({ ...f, count: e.target.value }))}
+                  className={inputClass}
+                >
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <option key={n} value={String(n)}>
+                      {n}명
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {error && <p className="text-rose text-xs px-1">{error}</p>}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full border border-rose text-rose hover:bg-rose hover:text-card transition-colors py-3 text-sm tracking-widest disabled:opacity-60"
+            >
+              {submitting ? "접수 중..." : "참석 의사 전달하기 💌"}
+            </button>
+          </form>
+        </RevealWrapper>
       </div>
     </section>
   );

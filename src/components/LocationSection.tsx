@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useEffect } from "react";
-import { motion, useInView } from "framer-motion";
 import Script from "next/script";
 import { config } from "@/config";
+import SectionHeader from "@/components/ui/SectionHeader";
+import RevealWrapper from "@/components/ui/RevealWrapper";
 
 declare global {
   interface Window {
@@ -24,8 +25,6 @@ declare global {
 }
 
 export default function LocationSection() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
   const mapRef = useRef<HTMLDivElement>(null);
 
   const { venueName, venueAddress, venueDetail, lat, lng } = config.wedding;
@@ -42,7 +41,7 @@ export default function LocationSection() {
       const marker = new window.kakao.maps.Marker({ position: center });
       marker.setMap(map);
       const infoWindow = new window.kakao.maps.InfoWindow({
-        content: `<div style="padding:6px 10px;font-size:13px;color:#5D3A3A;">${venueName}</div>`,
+        content: `<div style="padding:6px 10px;font-size:13px;color:#433e35;">${venueName}</div>`,
       });
       infoWindow.open(map, marker);
     });
@@ -61,68 +60,48 @@ export default function LocationSection() {
         />
       )}
 
-      <section ref={ref} className="bg-white py-16">
-        <div className="section-wrapper">
-          <motion.h2
-            className="text-primary text-2xl mb-8 text-center font-light tracking-widest"
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7 }}
-          >
-            LOCATION
-          </motion.h2>
+      <section className="bg-paper py-16 px-6">
+        <div className="max-w-sm mx-auto">
+          <SectionHeader en="Location" ko="오시는 길" />
 
-          <motion.div
-            className="rounded-2xl overflow-hidden aspect-[4/3] mb-6 shadow-sm"
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            {hasKakaoKey ? (
-              <div ref={mapRef} className="w-full h-full" />
-            ) : (
-              <div className="w-full h-full bg-accent/30 flex items-center justify-center">
-                <div className="text-center text-wedding-text/50">
-                  <p className="text-4xl mb-2">🗺️</p>
-                  <p className="text-sm">지도 영역</p>
+          <RevealWrapper delay={1} className="mt-8">
+            <div className="rounded-sm overflow-hidden aspect-[4/3] mb-6 border border-line">
+              {hasKakaoKey ? (
+                <div ref={mapRef} className="w-full h-full" />
+              ) : (
+                <div className="w-full h-full bg-paper-deep flex items-center justify-center">
+                  <div className="text-center text-soft">
+                    <p className="text-4xl mb-2">🗺️</p>
+                    <p className="text-sm">지도 영역</p>
+                  </div>
                 </div>
-              </div>
-            )}
-          </motion.div>
+              )}
+            </div>
+          </RevealWrapper>
 
-          <motion.div
-            className="text-center mb-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <p className="text-wedding-text font-medium text-lg">{venueName}</p>
-            <p className="text-wedding-text/70 text-sm mt-1">{venueAddress}</p>
-            <p className="text-wedding-text/60 text-sm">{venueDetail}</p>
-          </motion.div>
+          <RevealWrapper delay={2} className="text-center mb-6">
+            <p className="font-serif text-ink-bright font-normal text-lg tracking-wide">{venueName}</p>
+            <p className="text-soft text-sm mt-1">{venueAddress}</p>
+            <p className="text-faint text-sm">{venueDetail}</p>
+          </RevealWrapper>
 
-          <motion.div
-            className="flex gap-2 justify-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
+          <RevealWrapper delay={3} className="flex gap-2 justify-center">
             {[
-              { label: "카카오맵", url: kakaoMapUrl, color: "bg-yellow-400 text-yellow-900" },
-              { label: "네이버맵", url: naverMapUrl, color: "bg-green-500 text-white" },
-              { label: "T맵", url: tmapUrl, color: "bg-blue-500 text-white" },
-            ].map(({ label, url, color }) => (
+              { label: "카카오맵", url: kakaoMapUrl },
+              { label: "네이버맵", url: naverMapUrl },
+              { label: "T맵", url: tmapUrl },
+            ].map(({ label, url }) => (
               <a
                 key={label}
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${color} px-4 py-2 rounded-full text-sm font-medium shadow hover:shadow-md transition-all`}
+                className="border border-rose text-rose hover:bg-rose hover:text-white transition-colors px-4 py-2 text-sm tracking-widest"
               >
                 {label}
               </a>
             ))}
-          </motion.div>
+          </RevealWrapper>
         </div>
       </section>
     </>

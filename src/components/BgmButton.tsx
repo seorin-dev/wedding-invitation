@@ -39,7 +39,7 @@ export default function BgmButton() {
     <AnimatePresence>
       <motion.button
         onClick={toggle}
-        className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-white shadow-lg border border-primary/30 flex items-center justify-center text-xl"
+        className="fixed bottom-6 right-6 z-[60] w-12 h-12 rounded-full bg-card shadow-md border border-line flex items-center justify-center text-xl"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1.5, type: "spring" }}

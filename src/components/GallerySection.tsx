@@ -1,18 +1,40 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, useInView, AnimatePresence, PanInfo } from "framer-motion";
 import Image from "next/image";
+import confetti from "canvas-confetti";
 import { config } from "@/config";
+import SectionHeader from "@/components/ui/SectionHeader";
 
+const PETAL_COLORS = ["#e7c3cf", "#faf7f1", "#b08d4f", "#f1ece2", "#bd5d7c"];
 const IMAGES = config.galleryImages.map((src, i) => ({ src, alt: `웨딩 사진 ${i + 1}` }));
 const DRAG_THRESHOLD = 50;
+
+function launchPetals() {
+  confetti({
+    particleCount: 100,
+    spread: 70,
+    origin: { y: 0.5 },
+    colors: PETAL_COLORS,
+    shapes: ["circle"],
+    scalar: 1.1,
+  });
+}
 
 export default function GallerySection() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+  const confettiLaunched = useRef(false);
   const [current, setCurrent] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (inView && !confettiLaunched.current) {
+      confettiLaunched.current = true;
+      setTimeout(launchPetals, 400);
+    }
+  }, [inView]);
 
   function handleDragEnd(_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) {
     if (info.offset.x < -DRAG_THRESHOLD) {
@@ -32,23 +54,11 @@ export default function GallerySection() {
   }
 
   return (
-    <section ref={ref} className="bg-white py-16">
-      <div className="section-wrapper">
-        <motion.h2
-          className="text-primary text-2xl mb-8 text-center font-light tracking-widest"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          GALLERY
-        </motion.h2>
+    <section ref={ref} className="bg-paper py-16 px-6">
+      <div className="max-w-sm mx-auto">
+        <SectionHeader en="Gallery" ko="갤러리" />
 
-        <motion.div
-          className="relative overflow-hidden rounded-2xl shadow-md cursor-grab active:cursor-grabbing"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
+        <div className="mt-8 relative overflow-hidden rounded-sm shadow-sm cursor-grab active:cursor-grabbing">
           <motion.div
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
@@ -75,27 +85,26 @@ export default function GallerySection() {
               </div>
             ))}
           </motion.div>
-        </motion.div>
+        </div>
 
         <div className="flex justify-center gap-2 mt-4">
           {IMAGES.map((_, i) => (
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              className={`h-2 rounded-full transition-all ${
-                i === current ? "bg-primary w-4" : "bg-primary/30 w-2"
+              className={`h-1.5 rounded-full transition-all ${
+                i === current ? "bg-rose w-4" : "bg-line w-2"
               }`}
             />
           ))}
         </div>
       </div>
 
-      {/* 라이트박스 */}
       <AnimatePresence>
         {lightbox !== null && (
           <motion.div
             key="lightbox"
-            className="fixed inset-0 z-50 bg-black flex items-center justify-center"
+            className="fixed inset-0 z-50 bg-paper backdrop-blur-sm flex items-center justify-center"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -103,7 +112,7 @@ export default function GallerySection() {
             onClick={() => setLightbox(null)}
           >
             <button
-              className="absolute top-4 right-4 text-white/80 text-3xl z-10 p-2"
+              className="absolute top-4 right-4 text-ink/60 text-3xl z-10 p-2"
               onClick={(e) => { e.stopPropagation(); setLightbox(null); }}
             >
               ✕
@@ -132,8 +141,8 @@ export default function GallerySection() {
                 <button
                   key={i}
                   onClick={(e) => { e.stopPropagation(); setLightbox(i); }}
-                  className={`h-2 rounded-full transition-all ${
-                    i === lightbox ? "bg-white w-4" : "bg-white/40 w-2"
+                  className={`h-1.5 rounded-full transition-all ${
+                    i === lightbox ? "bg-rose w-4" : "bg-line w-2"
                   }`}
                 />
               ))}

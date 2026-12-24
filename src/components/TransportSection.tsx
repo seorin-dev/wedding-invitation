@@ -1,7 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import SectionHeader from "@/components/ui/SectionHeader";
+import RevealWrapper from "@/components/ui/RevealWrapper";
 
 const ITEMS = [
   {
@@ -23,12 +25,12 @@ function AccordionItem({ title, icon, content }: { title: string; icon: string; 
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border border-primary/20 rounded-xl overflow-hidden">
+    <div className="border border-line rounded-sm overflow-hidden">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between px-5 py-4 text-wedding-text hover:bg-primary/5 transition-colors"
+        className="w-full flex items-center justify-between px-5 py-4 text-ink hover:bg-paper-deep transition-colors"
       >
-        <span className="font-medium">
+        <span className="font-serif tracking-wide">
           {icon} {title}
         </span>
         <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
@@ -45,7 +47,7 @@ function AccordionItem({ title, icon, content }: { title: string; icon: string; 
             transition={{ duration: 0.25 }}
             className="overflow-hidden"
           >
-            <div className="px-5 pb-4 text-sm text-wedding-text/70 whitespace-pre-line leading-relaxed border-t border-primary/10 pt-3">
+            <div className="px-5 pb-4 text-sm text-soft whitespace-pre-line leading-relaxed border-t border-line-soft pt-3">
               {content}
             </div>
           </motion.div>
@@ -56,31 +58,16 @@ function AccordionItem({ title, icon, content }: { title: string; icon: string; 
 }
 
 export default function TransportSection() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-
   return (
-    <section ref={ref} className="bg-bg py-16">
-      <div className="section-wrapper">
-        <motion.h2
-          className="text-primary text-2xl mb-8 text-center font-light tracking-widest"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          TRANSPORT
-        </motion.h2>
+    <section className="bg-paper-deep py-16 px-6">
+      <div className="max-w-sm mx-auto">
+        <SectionHeader en="Transport" ko="교통 안내" />
 
-        <motion.div
-          className="space-y-3"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
+        <RevealWrapper delay={1} className="mt-8 space-y-3">
           {ITEMS.map((item) => (
             <AccordionItem key={item.title} {...item} />
           ))}
-        </motion.div>
+        </RevealWrapper>
       </div>
     </section>
   );

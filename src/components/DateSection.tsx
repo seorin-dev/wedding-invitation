@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useEffect, useState } from "react";
 import { config } from "@/config";
+import SectionHeader from "@/components/ui/SectionHeader";
+import RevealWrapper from "@/components/ui/RevealWrapper";
 
 function getDDay(dateStr: string): number {
   const target = new Date(dateStr);
@@ -37,8 +38,6 @@ function downloadIcs() {
 }
 
 export default function DateSection() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
   const [dDay, setDDay] = useState<number>(0);
 
   useEffect(() => {
@@ -49,44 +48,31 @@ export default function DateSection() {
   const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
 
   return (
-    <section ref={ref} className="bg-bg py-16">
-      <div className="section-wrapper text-center">
-        <motion.h2
-          className="text-primary text-2xl mb-8 font-light tracking-widest"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          DATE
-        </motion.h2>
+    <section className="bg-paper-deep py-16 px-6">
+      <div className="max-w-sm mx-auto text-center">
+        <SectionHeader en="Date" ko="날짜" />
 
-        <motion.div
-          className="bg-white rounded-2xl shadow-sm p-8 mb-6"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
-          <p className="text-5xl font-light text-primary mb-2">
-            {dDay > 0 ? `D-${dDay}` : dDay === 0 ? "D-Day" : `D+${Math.abs(dDay)}`}
-          </p>
-          <p className="text-wedding-text text-xl mt-4 font-light">
-            {weddingDate.getFullYear()}년 {weddingDate.getMonth() + 1}월 {weddingDate.getDate()}일{" "}
-            ({dayNames[weddingDate.getDay()]}요일)
-          </p>
-          <p className="text-wedding-text/60 text-sm mt-1">{config.wedding.time}</p>
-        </motion.div>
+        <RevealWrapper delay={1} className="mt-8">
+          <div className="bg-card border border-line rounded-sm shadow-sm p-8 mb-6">
+            <p className="font-display italic text-gold text-5xl font-light mb-2">
+              {dDay > 0 ? `D-${dDay}` : dDay === 0 ? "D-Day" : `D+${Math.abs(dDay)}`}
+            </p>
+            <p className="font-serif text-ink-bright text-xl mt-4 tracking-wider">
+              {weddingDate.getFullYear()}년 {weddingDate.getMonth() + 1}월 {weddingDate.getDate()}일{" "}
+              ({dayNames[weddingDate.getDay()]}요일)
+            </p>
+            <p className="text-soft text-sm mt-1">{config.wedding.time}</p>
+          </div>
+        </RevealWrapper>
 
-        <motion.button
-          onClick={downloadIcs}
-          className="bg-secondary text-wedding-text px-6 py-3 rounded-full text-sm shadow hover:shadow-md transition-all"
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-        >
-          📅 캘린더에 등록하기
-        </motion.button>
+        <RevealWrapper delay={2}>
+          <button
+            onClick={downloadIcs}
+            className="border border-rose text-rose hover:bg-rose hover:text-white transition-colors px-6 py-2.5 text-sm tracking-widest"
+          >
+            📅 캘린더에 등록하기
+          </button>
+        </RevealWrapper>
       </div>
     </section>
   );

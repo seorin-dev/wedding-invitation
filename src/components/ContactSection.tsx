@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
 import { config } from "@/config";
+import SectionHeader from "@/components/ui/SectionHeader";
+import RevealWrapper from "@/components/ui/RevealWrapper";
 
 const DEFAULT_PHONE = "010-0000-0000";
 
@@ -26,62 +26,48 @@ function downloadVCard(name: string, phone: string) {
 }
 
 export default function ContactSection() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-
   const contacts = [
     { role: "신랑", name: config.groom.name, phone: config.groom.phone },
     { role: "신부", name: config.bride.name, phone: config.bride.phone },
   ];
 
   return (
-    <section ref={ref} className="bg-bg py-16">
-      <div className="section-wrapper">
-        <motion.h2
-          className="text-primary text-2xl mb-8 text-center font-light tracking-widest"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          CONTACT
-        </motion.h2>
+    <section className="bg-paper-deep py-16 px-6">
+      <div className="max-w-sm mx-auto">
+        <SectionHeader en="Contact" ko="연락처" />
 
-        <div className="space-y-4">
+        <div className="mt-8 space-y-4">
           {contacts.map((c, i) => {
             const isDefault = c.phone === DEFAULT_PHONE;
             return (
-              <motion.div
-                key={i}
-                className="bg-white rounded-2xl p-5 shadow-sm"
-                initial={{ opacity: 0, y: 25 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.2 + i * 0.15 }}
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <div>
-                    <p className="text-wedding-text/60 text-xs mb-0.5">{c.role}</p>
-                    <p className="text-wedding-text font-medium">{c.name}</p>
-                    <p className="text-wedding-text/60 text-sm">{c.phone}</p>
+              <RevealWrapper key={i} delay={(i + 1) as 0 | 1 | 2 | 3}>
+                <div className="bg-card border border-line rounded-sm shadow-sm p-5">
+                  <div className="flex items-center justify-between mb-3">
+                    <div>
+                      <p className="text-faint text-xs mb-0.5 tracking-wider">{c.role}</p>
+                      <p className="font-serif text-ink-bright tracking-wide">{c.name}</p>
+                      <p className="text-soft text-sm">{c.phone}</p>
+                    </div>
+                    <a
+                      href={`tel:${c.phone.replace(/-/g, "")}`}
+                      className="border border-rose text-rose rounded-full w-11 h-11 flex items-center justify-center hover:bg-rose hover:text-card transition-colors text-lg"
+                    >
+                      📞
+                    </a>
                   </div>
-                  <a
-                    href={`tel:${c.phone.replace(/-/g, "")}`}
-                    className="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center shadow hover:shadow-md transition-all text-xl"
+                  <button
+                    onClick={() => !isDefault && downloadVCard(c.name, c.phone)}
+                    disabled={isDefault}
+                    className={`w-full border rounded-sm py-2 text-sm transition-all tracking-wider ${
+                      isDefault
+                        ? "border-line opacity-40 cursor-not-allowed text-faint"
+                        : "border-line text-soft hover:border-rose hover:text-rose"
+                    }`}
                   >
-                    📞
-                  </a>
+                    📋 연락처 저장
+                  </button>
                 </div>
-                <button
-                  onClick={() => !isDefault && downloadVCard(c.name, c.phone)}
-                  disabled={isDefault}
-                  className={`w-full border border-primary/30 rounded-xl py-2 text-sm transition-all ${
-                    isDefault
-                      ? "opacity-40 cursor-not-allowed text-wedding-text/50"
-                      : "text-wedding-text hover:border-primary hover:bg-primary/5"
-                  }`}
-                >
-                  📋 연락처 저장
-                </button>
-              </motion.div>
+              </RevealWrapper>
             );
           })}
         </div>
