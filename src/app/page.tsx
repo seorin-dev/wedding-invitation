@@ -1,3 +1,4 @@
+import ScrollProgress from "@/components/ScrollProgress";
 import EnvelopeIntro from "@/components/EnvelopeIntro";
 import BgmButton from "@/components/BgmButton";
 import CoverSection from "@/components/CoverSection";
@@ -15,6 +16,7 @@ import ShareSection from "@/components/ShareSection";
 export default function Home() {
   return (
     <main className="min-h-screen bg-bg">
+      <ScrollProgress />
       <EnvelopeIntro />
       <BgmButton />
       <div className="max-w-[480px] mx-auto">
