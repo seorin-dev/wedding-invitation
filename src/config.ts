@@ -16,4 +16,9 @@ export const config = {
   ],
   greetingMessage: "저희 두 사람이 사랑으로 하나가 되는 날\n함께 자리해 주시면 감사하겠습니다.",
   kakaoApiKey: process.env.NEXT_PUBLIC_KAKAO_API_KEY ?? "",
+  galleryImages: [
+    "/images/placeholder-1.svg",
+    "/images/placeholder-2.svg",
+    "/images/placeholder-3.svg",
+  ],
 };
