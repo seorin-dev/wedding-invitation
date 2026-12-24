@@ -16,10 +16,11 @@ import ShareSection from "@/components/ShareSection";
 export default function Home() {
   return (
     <main className="min-h-screen bg-bg">
+      <div className="hidden sm:block fixed inset-0 -z-10 pc-bg" aria-hidden="true" />
       <ScrollProgress />
       <EnvelopeIntro />
       <BgmButton />
-      <div className="max-w-[480px] mx-auto">
+      <div className="max-w-[480px] mx-auto sm:shadow-2xl sm:shadow-pink-100">
         <CoverSection />
         <GreetingSection />
         <GallerySection />
