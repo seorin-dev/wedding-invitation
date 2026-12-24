@@ -15,9 +15,20 @@ export default function ShareSection() {
     });
   }
 
-  function shareKakao() {
-    // TODO: 카카오 SDK 초기화 후 카카오톡 공유 연결
-    alert("카카오톡 공유 기능은 카카오 API 키 설정 후 이용 가능합니다.");
+  function shareNative() {
+    if (typeof navigator !== "undefined" && navigator.share) {
+      navigator.share({
+        title: "배동연 ♥ 주수민 결혼합니다",
+        text: "2027년 5월 1일, 함께 자리해 주시면 감사하겠습니다.",
+        url: window.location.href,
+      }).catch(() => {
+        // 사용자가 취소한 경우 무시
+      });
+    } else {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("링크가 복사되었습니다.");
+      });
+    }
   }
 
   return (
@@ -55,10 +66,10 @@ export default function ShareSection() {
           </button>
 
           <button
-            onClick={shareKakao}
-            className="w-full bg-yellow-400 text-yellow-900 py-4 rounded-xl text-sm font-medium shadow hover:shadow-md transition-all"
+            onClick={shareNative}
+            className="w-full bg-primary text-white py-4 rounded-xl text-sm font-medium shadow hover:shadow-md transition-all"
           >
-            💬 카카오톡으로 공유하기
+            공유하기 📤
           </button>
         </motion.div>
 
