@@ -71,3 +71,13 @@ body::before {
   opacity: 0;
   transition: opacity 0.2s;
 }
+
+.envelope-scene { perspective: 1200px; }
+.envelope-card {
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.envelope-card.flipped { transform: rotateY(180deg); }
+.envelope-face { backface-visibility: hidden; position: absolute; inset: 0; }
+.envelope-back { transform: rotateY(0deg); }
+.envelope-front { transform: rotateY(180deg); }
