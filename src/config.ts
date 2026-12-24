@@ -21,4 +21,5 @@ export const config = {
     "/images/placeholder-2.svg",
     "/images/placeholder-3.svg",
   ],
+  bgmUrl: "/bgm.mp3",
 };
