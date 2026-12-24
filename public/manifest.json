@@ -1,0 +1,18 @@
+{
+  "name": "배동연 주수민 결혼합니다",
+  "short_name": "청첩장",
+  "description": "2027년 5월 1일 결혼식에 초대합니다",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF9F0",
+  "theme_color": "#FFB7C5",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
