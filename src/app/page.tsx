@@ -10,6 +10,7 @@ import LocationSection from "@/components/LocationSection";
 import TransportSection from "@/components/TransportSection";
 import RsvpSection from "@/components/RsvpSection";
 import GuestBookSection from "@/components/GuestBookSection";
+import PhotoUploadSection from "@/components/PhotoUploadSection";
 import AccountSection from "@/components/AccountSection";
 import ContactSection from "@/components/ContactSection";
 import ShareSection from "@/components/ShareSection";
@@ -39,6 +40,8 @@ export default function Home() {
         <RsvpSection />
         <SectionDivider />
         <GuestBookSection />
+        <SectionDivider />
+        <PhotoUploadSection />
         <SectionDivider />
         <AccountSection />
         <SectionDivider />

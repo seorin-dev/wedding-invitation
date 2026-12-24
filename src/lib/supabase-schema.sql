@@ -9,6 +9,21 @@ alter table guest_messages enable row level security;
 create policy "anyone can read" on guest_messages for select using (true);
 create policy "anyone can insert" on guest_messages for insert with check (true);
 
+-- guest_photos 버킷
+INSERT INTO storage.buckets (id, name, public)
+  VALUES ('guest-photos', 'guest-photos', false)
+  ON CONFLICT DO NOTHING;
+
+-- 하객 업로드 허용
+CREATE POLICY "Anyone can upload guest photos"
+  ON storage.objects FOR INSERT
+  WITH CHECK (bucket_id = 'guest-photos');
+
+-- 조회 허용 (운영환경에서는 auth.role()='authenticated' 로 제한 권장)
+CREATE POLICY "Anyone can view guest photos"
+  ON storage.objects FOR SELECT
+  USING (bucket_id = 'guest-photos');
+
 -- RSVP
 create table if not exists rsvp (
   id bigserial primary key,
