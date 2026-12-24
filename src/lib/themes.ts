@@ -90,4 +90,4 @@ export const themes: Theme[] = [
   },
 ];
 
-export const DEFAULT_THEME: ThemeId = "warm-paper";
+export const DEFAULT_THEME: ThemeId = "editorial";

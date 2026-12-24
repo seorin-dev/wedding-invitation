@@ -1,40 +1,17 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import { motion, useInView, AnimatePresence, PanInfo } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence, PanInfo } from "framer-motion";
 import Image from "next/image";
-import confetti from "canvas-confetti";
 import { config } from "@/config";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-const PETAL_COLORS = ["#e7c3cf", "#faf7f1", "#b08d4f", "#f1ece2", "#bd5d7c"];
 const IMAGES = config.galleryImages.map((src, i) => ({ src, alt: `웨딩 사진 ${i + 1}` }));
 const DRAG_THRESHOLD = 50;
 
-function launchPetals() {
-  confetti({
-    particleCount: 100,
-    spread: 70,
-    origin: { y: 0.5 },
-    colors: PETAL_COLORS,
-    shapes: ["circle"],
-    scalar: 1.1,
-  });
-}
-
 export default function GallerySection() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const confettiLaunched = useRef(false);
   const [current, setCurrent] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (inView && !confettiLaunched.current) {
-      confettiLaunched.current = true;
-      setTimeout(launchPetals, 400);
-    }
-  }, [inView]);
 
   function handleDragEnd(_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) {
     if (info.offset.x < -DRAG_THRESHOLD) {
@@ -54,7 +31,7 @@ export default function GallerySection() {
   }
 
   return (
-    <section ref={ref} className="bg-paper py-16 px-6">
+    <section className="bg-paper py-16 px-6">
       <div className="max-w-sm mx-auto">
         <SectionHeader en="Gallery" ko="갤러리" />
 

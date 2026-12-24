@@ -3,19 +3,19 @@
 @tailwind utilities;
 
 :root {
-  --paper:      #faf7f1;
-  --paper-deep: #f1ece2;
-  --card:       #ffffff;
-  --line:       #e7e0d2;
-  --line-soft:  #efe9dc;
-  --ink:        #433e35;
-  --ink-bright: #2b2720;
-  --soft:       #8a8172;
-  --faint:      #a89f8e;
-  --rose:       #bd5d7c;
-  --rose-soft:  #e7c3cf;
-  --leaf:       #5a7a5e;
-  --gold:       #b08d4f;
+  --paper:      #FAFAFA;
+  --paper-deep: #F3F3F3;
+  --card:       #FFFFFF;
+  --line:       #E0E0E0;
+  --line-soft:  #EBEBEB;
+  --ink:        #1A1A1A;
+  --ink-bright: #000000;
+  --soft:       #888888;
+  --faint:      #AAAAAA;
+  --rose:       #C4A0A0;
+  --rose-soft:  #E8D0D0;
+  --leaf:       #8A9E8A;
+  --gold:       #B8A080;
 }
 
 html {
@@ -59,3 +59,10 @@ body::before {
 .rv.d1 { transition-delay: 0.12s; }
 .rv.d2 { transition-delay: 0.24s; }
 .rv.d3 { transition-delay: 0.36s; }
+
+@keyframes petalFall {
+  0%   { transform: translateY(-5vh) translateX(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: var(--petal-opacity, 0.4); }
+  90%  { opacity: var(--petal-opacity, 0.4); }
+  100% { transform: translateY(110vh) translateX(var(--drift, 80px)) rotate(360deg); opacity: 0; }
+}
