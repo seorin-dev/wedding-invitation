@@ -9,6 +9,16 @@ import SectionHeader from "@/components/ui/SectionHeader";
 const IMAGES = config.galleryImages.map((src, i) => ({ src, alt: `웨딩 사진 ${i + 1}` }));
 const DRAG_THRESHOLD = 50;
 
+function openLightbox(index: number, setter: (v: number) => void) {
+  setter(index);
+  document.body.classList.add("hide-petals");
+}
+
+function closeLightbox(setter: (v: null) => void) {
+  setter(null);
+  document.body.classList.remove("hide-petals");
+}
+
 export default function GallerySection() {
   const [current, setCurrent] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -49,7 +59,7 @@ export default function GallerySection() {
               <div
                 key={i}
                 className="min-w-full aspect-[3/2] relative"
-                onClick={() => setLightbox(i)}
+                onClick={() => openLightbox(i, setLightbox)}
               >
                 <Image
                   src={img.src}
@@ -86,11 +96,11 @@ export default function GallerySection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            onClick={() => setLightbox(null)}
+            onClick={() => closeLightbox(setLightbox)}
           >
             <button
               className="absolute top-4 right-4 text-ink/60 text-3xl z-10 p-2"
-              onClick={(e) => { e.stopPropagation(); setLightbox(null); }}
+              onClick={(e) => { e.stopPropagation(); closeLightbox(setLightbox); }}
             >
               ✕
             </button>
@@ -117,7 +127,7 @@ export default function GallerySection() {
               {IMAGES.map((_, i) => (
                 <button
                   key={i}
-                  onClick={(e) => { e.stopPropagation(); setLightbox(i); }}
+                  onClick={(e) => { e.stopPropagation(); openLightbox(i, setLightbox); }}
                   className={`h-1.5 rounded-full transition-all ${
                     i === lightbox ? "bg-rose w-4" : "bg-line w-2"
                   }`}

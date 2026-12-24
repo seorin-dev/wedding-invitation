@@ -66,3 +66,8 @@ body::before {
   90%  { opacity: var(--petal-opacity, 0.4); }
   100% { transform: translateY(110vh) translateX(var(--drift, 80px)) rotate(360deg); opacity: 0; }
 }
+
+.hide-petals #petal-layer {
+  opacity: 0;
+  transition: opacity 0.2s;
+}

@@ -45,7 +45,7 @@ export default function PetalBackground() {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div id="petal-layer" className="fixed inset-0 pointer-events-none overflow-hidden z-20" aria-hidden="true">
       {petals.map((p, i) => (
         <div
           key={i}
