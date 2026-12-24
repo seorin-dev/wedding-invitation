@@ -1,0 +1,31 @@
+import CoverSection from "@/components/CoverSection";
+import GreetingSection from "@/components/GreetingSection";
+import GallerySection from "@/components/GallerySection";
+import DateSection from "@/components/DateSection";
+import LocationSection from "@/components/LocationSection";
+import TransportSection from "@/components/TransportSection";
+import RsvpSection from "@/components/RsvpSection";
+import GuestBookSection from "@/components/GuestBookSection";
+import AccountSection from "@/components/AccountSection";
+import ContactSection from "@/components/ContactSection";
+import ShareSection from "@/components/ShareSection";
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-bg">
+      <div className="max-w-[480px] mx-auto">
+        <CoverSection />
+        <GreetingSection />
+        <GallerySection />
+        <DateSection />
+        <LocationSection />
+        <TransportSection />
+        <RsvpSection />
+        <GuestBookSection />
+        <AccountSection />
+        <ContactSection />
+        <ShareSection />
+      </div>
+    </main>
+  );
+}

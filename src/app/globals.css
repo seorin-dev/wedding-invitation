@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #FFB7C5;
+  --color-secondary: #C8E6C9;
+  --color-accent: #87CEEB;
+  --color-bg: #FFF9F0;
+  --color-text: #5D3A3A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFF9F0;
+  color: #5D3A3A;
+  font-family: 'Noto Serif KR', 'Noto Sans KR', serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.section-wrapper {
+  @apply max-w-sm mx-auto px-4 py-12;
+}
