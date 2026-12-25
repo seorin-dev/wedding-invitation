@@ -9,17 +9,15 @@ function seededRandom(seed: number) {
 
 const PETAL_COUNT = 20;
 
-// 벚꽃 느낌의 고정 핑크 계열 색상 (테마 무관, 흰 배경에서도 선명)
 const PETAL_COLORS = [
-  { top: "#FFFFFF", bottom: "#F8BBD0", isWhite: true  }, // 흰 → 연분홍
-  { top: "#FADCE4", bottom: "#F48FB1", isWhite: false }, // 연핑크 → 분홍
-  { top: "#F8BBD0", bottom: "#EC9EC0", isWhite: false }, // 연분홍 → 로즈
-  { top: "#FFD9E0", bottom: "#F48FB1", isWhite: false }, // 살구핑크 → 분홍
-  { top: "#F8BBD0", bottom: "#F48FB1", isWhite: false }, // 연분홍 → 분홍
-  { top: "#FADCE4", bottom: "#EC9EC0", isWhite: false }, // 연핑크 → 로즈
+  { top: "#FFF0F3", bottom: "#F8BBD0", isWhite: true  }, // 아주 연분홍 → 연분홍 (흰 대신 살짝 틴트)
+  { top: "#FADCE4", bottom: "#F48FB1", isWhite: false },
+  { top: "#F8BBD0", bottom: "#EC9EC0", isWhite: false },
+  { top: "#FFD9E0", bottom: "#F48FB1", isWhite: false },
+  { top: "#F8BBD0", bottom: "#F48FB1", isWhite: false },
+  { top: "#FADCE4", bottom: "#EC9EC0", isWhite: false },
 ];
 
-// 벚꽃잎 SVG path — viewBox "0 0 20 24", 끝이 살짝 V자 갈라진 형태
 const PETAL_PATH =
   "M10 1 C 15 7, 18 13, 12 22 C 11 20, 10 20, 10 22 C 10 20, 9 20, 8 22 C 2 13, 5 7, 10 1 Z";
 
@@ -33,7 +31,7 @@ interface PetalData {
   topColor: string;
   bottomColor: string;
   isWhite: boolean;
-  rot: number; // 최종 회전 각도 (deg)
+  rot: number;
 }
 
 export default function PetalBackground() {
@@ -43,16 +41,16 @@ export default function PetalBackground() {
       const colorIdx = Math.floor(r(6) * PETAL_COLORS.length);
       const { top, bottom, isWhite } = PETAL_COLORS[colorIdx];
       return {
-        left:       r(0) * 100,
-        duration:   8 + r(1) * 10,
-        delay:      r(2) * 14,
-        drift:      (r(3) - 0.5) * 2 * 140,
-        opacity:    0.6 + r(4) * 0.3,
-        size:       10 + Math.round(r(5) * 12),  // 10–22 px
-        topColor:   top,
+        left:        r(0) * 100,
+        duration:    8 + r(1) * 10,
+        delay:       r(2) * 14,
+        drift:       (r(3) - 0.5) * 2 * 140,
+        opacity:     0.6 + r(4) * 0.3,
+        size:        10 + Math.round(r(5) * 12),
+        topColor:    top,
         bottomColor: bottom,
         isWhite,
-        rot:        180 + Math.floor(r(7) * 3) * 180, // 180 | 360 | 540
+        rot:         180 + Math.floor(r(7) * 3) * 180,
       };
     });
   }, []);
@@ -61,6 +59,7 @@ export default function PetalBackground() {
     <div
       id="petal-layer"
       className="fixed inset-0 pointer-events-none overflow-hidden z-20"
+      style={{ contain: "layout paint", isolation: "isolate" } as React.CSSProperties}
       aria-hidden="true"
     >
       {petals.map((p, i) => (
@@ -78,14 +77,13 @@ export default function PetalBackground() {
             animationDelay: `${p.delay}s`,
             animationTimingFunction: "linear",
             animationIterationCount: "infinite",
-            // 흰 꽃잎은 drop-shadow로 윤곽 확보 (흰 배경/다크 배경 모두)
-            filter: p.isWhite
-              ? "drop-shadow(0 0 2px rgba(220,120,140,0.55))"
-              : undefined,
+            willChange: "transform, opacity",
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
             ["--drift" as string]: `${p.drift}px`,
             ["--petal-opacity" as string]: String(p.opacity),
             ["--rot" as string]: `${p.rot}deg`,
-          }}
+          } as React.CSSProperties}
         >
           <defs>
             <linearGradient id={`pg${i}`} x1="0.5" y1="0" x2="0.5" y2="1">
@@ -93,7 +91,12 @@ export default function PetalBackground() {
               <stop offset="100%" stopColor={p.bottomColor} stopOpacity="1"    />
             </linearGradient>
           </defs>
-          <path d={PETAL_PATH} fill={`url(#pg${i})`} />
+          <path
+            d={PETAL_PATH}
+            fill={`url(#pg${i})`}
+            stroke={p.isWhite ? "rgba(220,120,140,0.4)" : "none"}
+            strokeWidth={p.isWhite ? "0.5" : "0"}
+          />
         </svg>
       ))}
     </div>
