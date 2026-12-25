@@ -26,9 +26,11 @@ export default function RsvpSection() {
     }
 
     setSubmitting(true);
+    const attendingValue =
+      form.attendance === "yes" ? true : form.attendance === "no" ? false : null;
     const { error: err } = await supabase!.from("rsvp").insert({
       name: form.name,
-      attending: form.attendance === "yes",
+      attending: attendingValue,
       meal: form.meal === "yes",
       guest_count: parseInt(form.count, 10),
     });
@@ -80,6 +82,7 @@ export default function RsvpSection() {
               <div className="flex gap-3">
                 {[
                   { value: "yes", label: "참석" },
+                  { value: "maybe", label: "미정" },
                   { value: "no", label: "불참" },
                 ].map(({ value, label }) => (
                   <button

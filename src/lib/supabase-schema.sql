@@ -29,7 +29,7 @@ create table if not exists rsvp (
   id bigserial primary key,
   name text not null,
   phone text,
-  attending boolean not null,
+  attending boolean,          -- true=참석, false=불참, null=미정
   meal boolean,
   guest_count integer default 1,
   message text,
