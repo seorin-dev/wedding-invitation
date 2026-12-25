@@ -8,6 +8,13 @@ type Stage = "back" | "flipping" | "letter-rise" | "zoom" | "arrow" | "done";
 
 const SESSION_KEY = "envelope-opened";
 
+// 타임라인
+// 0        : back (봉투 뒷면 대기)
+// 1600ms   : flipping 시작 (CSS transition 1s 소요)
+// 2800ms   : letter-rise (flip 완료 + 200ms 여유 후)
+// 3800ms   : zoom
+// 4500ms   : arrow
+
 export default function EnvelopeIntro() {
   const [visible, setVisible] = useState(false);
   const [stage, setStage] = useState<Stage>("back");
@@ -24,11 +31,10 @@ export default function EnvelopeIntro() {
     if (!visible || startedRef.current) return;
     startedRef.current = true;
 
-    // 타임라인
-    const t1 = setTimeout(() => setStage("flipping"),    1500);
-    const t2 = setTimeout(() => setStage("letter-rise"), 2500);
-    const t3 = setTimeout(() => setStage("zoom"),        3300);
-    const t4 = setTimeout(() => setStage("arrow"),       3900);
+    const t1 = setTimeout(() => setStage("flipping"),    1600);
+    const t2 = setTimeout(() => setStage("letter-rise"), 2800);
+    const t3 = setTimeout(() => setStage("zoom"),        3800);
+    const t4 = setTimeout(() => setStage("arrow"),       4500);
 
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); };
   }, [visible]);
@@ -50,9 +56,14 @@ export default function EnvelopeIntro() {
   }
 
   const isFlipped = stage !== "back";
-  const letterRisen = stage === "letter-rise" || stage === "zoom" || stage === "arrow";
+  const letterShown = stage === "letter-rise" || stage === "zoom" || stage === "arrow";
   const zoomed = stage === "zoom" || stage === "arrow";
   const showArrow = stage === "arrow";
+
+  // 편지지 animate 상태를 단계별로 결정
+  const letterAnimate = zoomed
+    ? { y: 0, scale: 1.5, opacity: 1 }
+    : { y: -50, scale: 1, opacity: 1 };
 
   return (
     <AnimatePresence>
@@ -65,22 +76,18 @@ export default function EnvelopeIntro() {
           transition={{ duration: 0.5 }}
           onTouchStart={handleSwipe}
         >
-          {/* 3D 봉투 씬 */}
+          {/* 3D 봉투 씬 — zoom 시작 시 페이드아웃 */}
           <AnimatePresence>
             {!zoomed && (
               <motion.div
                 key="envelope-scene"
                 className="envelope-scene relative"
                 style={{ width: 288, height: 192 }}
-                exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.3 } }}
+                exit={{ opacity: 0, transition: { duration: 0.3 } }}
               >
-                {/* 봉투 카드 (3D 플립) */}
-                <div
-                  className={`envelope-card w-full h-full relative ${isFlipped ? "flipped" : ""}`}
-                >
+                <div className={`envelope-card w-full h-full relative ${isFlipped ? "flipped" : ""}`}>
                   {/* 뒷면 */}
                   <div className="envelope-face envelope-back bg-card border border-line rounded-sm shadow-lg flex items-center justify-center overflow-hidden">
-                    {/* V자 플랩 SVG */}
                     <svg
                       className="absolute inset-0 w-full h-full"
                       viewBox="0 0 288 192"
@@ -96,7 +103,6 @@ export default function EnvelopeIntro() {
                       <line x1="0" y1="192" x2="144" y2="110" stroke="var(--rose-soft)" strokeWidth="1" />
                       <line x1="288" y1="192" x2="144" y2="110" stroke="var(--rose-soft)" strokeWidth="1" />
                     </svg>
-                    {/* 왁스 씰 */}
                     <div className="relative z-10 w-10 h-10 rounded-full bg-rose-soft border border-rose/30 flex items-center justify-center mt-6">
                       <span className="text-rose text-sm">♡</span>
                     </div>
@@ -104,7 +110,6 @@ export default function EnvelopeIntro() {
 
                   {/* 앞면 */}
                   <div className="envelope-face envelope-front bg-card border border-line rounded-sm shadow-lg flex flex-col items-center justify-center overflow-hidden px-6">
-                    {/* 대각선 테두리 패턴 */}
                     <svg
                       className="absolute inset-0 w-full h-full opacity-10"
                       viewBox="0 0 288 192"
@@ -120,43 +125,26 @@ export default function EnvelopeIntro() {
                     <p className="text-soft text-xs mt-4 relative z-10">배동연 · 주수민 드림</p>
                   </div>
                 </div>
-
-                {/* 편지지 — letter-rise 단계 */}
-                {letterRisen && (
-                  <motion.div
-                    className="absolute left-1/2 -translate-x-1/2 w-64 bg-paper border border-line shadow-xl rounded-sm px-6 py-8 text-center z-20"
-                    style={{ bottom: 0 }}
-                    initial={{ y: "100%" }}
-                    animate={{ y: "-20%" }}
-                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <p className="font-display italic text-gold text-xs tracking-[0.3em] mb-3">— ✦ —</p>
-                    <p className="font-serif text-lg text-ink-bright tracking-widest leading-relaxed">
-                      결혼식에<br />초대합니다
-                    </p>
-                    <p className="font-display italic text-gold text-sm mt-3">2027년 5월 1일</p>
-                  </motion.div>
-                )}
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* 줌인된 편지지 */}
+          {/* 편지지 — 단일 연속 요소: letter-rise → zoom 상태를 animate 변경으로만 처리 */}
           <AnimatePresence>
-            {zoomed && (
+            {letterShown && (
               <motion.div
-                key="letter-zoom"
-                className="absolute inset-0 flex flex-col items-center justify-center px-8"
-                initial={{ opacity: 0, scale: 0.4 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                key="letter"
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-64"
+                initial={{ y: 160, scale: 0.6, opacity: 0 }}
+                animate={letterAnimate}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="bg-paper border border-line shadow-xl rounded-sm px-10 py-12 text-center max-w-xs w-full">
-                  <p className="font-display italic text-gold text-xs tracking-[0.3em] mb-6">— ✦ —</p>
-                  <p className="font-serif text-2xl text-ink-bright tracking-widest leading-relaxed">
+                <div className="bg-paper border border-line shadow-xl rounded-sm px-6 py-8 text-center">
+                  <p className="font-display italic text-gold text-xs tracking-[0.3em] mb-3">— ✦ —</p>
+                  <p className="font-serif text-lg text-ink-bright tracking-widest leading-relaxed">
                     결혼식에<br />초대합니다
                   </p>
-                  <p className="font-display italic text-gold text-base mt-4">2027년 5월 1일</p>
+                  <p className="font-display italic text-gold text-sm mt-3">2027년 5월 1일</p>
                 </div>
               </motion.div>
             )}
@@ -168,9 +156,12 @@ export default function EnvelopeIntro() {
               <motion.div
                 key="arrow"
                 className="absolute bottom-12 cursor-pointer text-soft flex flex-col items-center gap-1"
-                initial={{ opacity: 0, y: -10 }}
+                initial={{ opacity: 0 }}
                 animate={{ opacity: 1, y: [0, 8, 0] }}
-                transition={{ opacity: { duration: 0.4 }, y: { repeat: Infinity, duration: 1.5, ease: "easeInOut" } }}
+                transition={{
+                  opacity: { duration: 0.4 },
+                  y: { repeat: Infinity, duration: 1.5, ease: "easeInOut" },
+                }}
                 onClick={handleDone}
               >
                 <ChevronDown size={32} />

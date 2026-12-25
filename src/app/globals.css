@@ -72,7 +72,7 @@ body::before {
   transition: opacity 0.2s;
 }
 
-.envelope-scene { perspective: 1200px; }
+.envelope-scene { perspective: 1800px; }
 .envelope-card {
   transform-style: preserve-3d;
   transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
