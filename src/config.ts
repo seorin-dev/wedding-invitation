@@ -22,4 +22,5 @@ export const config = {
     "/images/placeholder-3.svg",
   ],
   bgmUrl: "/bgm.mp3",
+  paperSoundUrl: "", // set to "/sounds/paper.mp3" to enable file playback
 };

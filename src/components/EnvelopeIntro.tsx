@@ -44,6 +44,10 @@ async function synthPaperSound() {
 }
 
 async function playPaperSound() {
+  if (!config.paperSoundUrl) {
+    await synthPaperSound();
+    return;
+  }
   try {
     const audio = new Audio(config.paperSoundUrl);
     audio.volume = 0.5;
@@ -84,7 +88,7 @@ export default function EnvelopeIntro() {
 
     // Initial states
     gsap.set(envelopeRef.current, { opacity: 0, scale: 0.9 });
-    gsap.set(letterRef.current,   { y: EH + 20 });       // letter starts below envelope
+    gsap.set(letterRef.current,   { y: 0, opacity: 0 }); // letter hidden inside envelope
     gsap.set(flapRef.current,     { transformOrigin: "top center" });
     gsap.set(zoomedWrapRef.current, { opacity: 0, scale: 0.4 });
     gsap.set(arrowRef.current,    { opacity: 0, y: 10 });
@@ -103,9 +107,9 @@ export default function EnvelopeIntro() {
       onStart: () => { playPaperSound(); },
     }, "+=0.4");
 
-    // 3. 편지지 슬라이드업 (back.out으로 살짝 튕기며 꺼내는 손맛)
+    // 3. 편지지 등장 + 슬라이드업 (플랩이 거의 열릴 때 opacity 함께 1로)
     tl.to(letterRef.current, {
-      y: -70, duration: 0.9, ease: "back.out(1.5)",
+      y: -70, opacity: 1, duration: 0.9, ease: "back.out(1.5)",
     }, "-=0.3");
 
     // 4. 봉투 페이드아웃 + 줌인 편지지 등장
