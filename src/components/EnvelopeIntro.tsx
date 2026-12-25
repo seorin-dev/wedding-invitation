@@ -8,14 +8,18 @@ import { config } from "@/config";
 const SESSION_KEY = "envelope-opened";
 
 // 봉투 치수
-const EW = 288;    // envelope width
-const EH = 192;    // envelope height
-const FLAP_H = 80; // flap (top triangle) height
+const EW = 288;
+const EH = 192;
+const FLAP_H = 80;
 const LETTER_W = 240;
 const LETTER_H = 180;
-const LETTER_L = (EW - LETTER_W) / 2; // = 24, pixel-based centering (no translateX)
+const LETTER_L = (EW - LETTER_W) / 2; // = 24, 가로 중앙 (translateX 없음)
 
-// Web Audio API 종이 바스락 합성 (MP3 없을 때 fallback)
+// letterRef가 y=6일 때 편지지 중심 = 화면 중심
+// 계산: (vh-EH)/2 + LETTER_H/2 + y = vh/2  →  y = EH/2 - LETTER_H/2 = 96 - 90 = 6
+const LETTER_CENTER_Y = EH / 2 - LETTER_H / 2; // = 6
+
+// Web Audio API 종이 바스락 합성
 async function synthPaperSound() {
   try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -71,7 +75,6 @@ export default function EnvelopeIntro() {
   const letterRef = useRef<HTMLDivElement>(null);
   const pocketRef = useRef<HTMLDivElement>(null);
   const flapRef = useRef<HTMLDivElement>(null);
-  const zoomedWrapRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -86,12 +89,11 @@ export default function EnvelopeIntro() {
     if (!envelopeRef.current) return;
     startedRef.current = true;
 
-    // Initial states
+    // 초기 상태
     gsap.set(envelopeRef.current, { opacity: 0, scale: 0.9 });
-    gsap.set(letterRef.current,   { y: 0, opacity: 0 }); // letter hidden inside envelope
-    gsap.set(flapRef.current,     { transformOrigin: "top center" });
-    gsap.set(zoomedWrapRef.current, { opacity: 0, scale: 0.4 });
-    gsap.set(arrowRef.current,    { opacity: 0, y: 10 });
+    gsap.set(letterRef.current, { y: 0, opacity: 0, transformOrigin: "center center" });
+    gsap.set(flapRef.current, { transformOrigin: "top center" });
+    gsap.set(arrowRef.current, { opacity: 0, y: 10 });
 
     const tl = gsap.timeline();
     tlRef.current = tl;
@@ -107,22 +109,25 @@ export default function EnvelopeIntro() {
       onStart: () => { playPaperSound(); },
     }, "+=0.4");
 
-    // 3. 편지지 등장 + 슬라이드업 (플랩이 거의 열릴 때 opacity 함께 1로)
+    // 3. 편지지 슬라이드업 (봉투에서 솟아오름)
     tl.to(letterRef.current, {
       y: -70, opacity: 1, duration: 0.9, ease: "back.out(1.5)",
     }, "-=0.3");
 
-    // 4. 봉투 페이드아웃 + 줌인 편지지 등장
-    const envelopeParts = [backRef.current, pocketRef.current, flapRef.current, letterRef.current]
-      .filter(Boolean);
-    tl.to(envelopeParts, {
-      opacity: 0, duration: 0.35, ease: "power1.in",
-    }, "+=0.3");
-    tl.to(zoomedWrapRef.current, {
-      opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.2)",
-    }, "<+0.1");
+    // 4. 봉투 몸체만 페이드아웃 (letterRef 제외 — 그대로 이어서 확대)
+    tl.to(
+      [backRef.current, pocketRef.current, flapRef.current].filter(Boolean),
+      { opacity: 0, duration: 0.35, ease: "power1.in" },
+      "+=0.3"
+    );
 
-    // 5. 화살표 등장 + 반복 바운스
+    // 5. 같은 letterRef를 이어서 화면 중앙으로 확대
+    //    y=LETTER_CENTER_Y(=6)에서 편지지 중심이 뷰포트 중심과 일치
+    tl.to(letterRef.current, {
+      y: LETTER_CENTER_Y, scale: 1.4, duration: 0.6, ease: "power2.inOut",
+    }, "<+0.05");
+
+    // 6. 화살표 등장 + 반복 바운스
     tl.to(arrowRef.current, {
       opacity: 1, y: 0, duration: 0.35,
       onComplete: () => setShowArrow(true),
@@ -181,7 +186,7 @@ export default function EnvelopeIntro() {
       className="fixed inset-0 z-[100] bg-paper flex items-center justify-center"
       onTouchStart={handleSwipe}
     >
-      {/* ── 봉투 씬 (perspective로 플랩 3D 효과) ── */}
+      {/* ── 봉투 씬 ── */}
       <div
         ref={envelopeRef}
         className="relative"
@@ -194,22 +199,21 @@ export default function EnvelopeIntro() {
           style={{ zIndex: 0 }}
         >
           <svg className="absolute inset-0 w-full h-full" viewBox={`0 0 ${EW} ${EH}`} fill="none">
-            {/* 모서리 장식 */}
-            <line x1="16" y1="16" x2="36" y2="16" stroke="var(--rose-soft)" strokeWidth="1"/>
-            <line x1="16" y1="16" x2="16" y2="36" stroke="var(--rose-soft)" strokeWidth="1"/>
-            <line x1={EW-16} y1="16" x2={EW-36} y2="16" stroke="var(--rose-soft)" strokeWidth="1"/>
-            <line x1={EW-16} y1="16" x2={EW-16} y2="36" stroke="var(--rose-soft)" strokeWidth="1"/>
-            <line x1="16" y1={EH-16} x2="36" y2={EH-16} stroke="var(--rose-soft)" strokeWidth="1"/>
-            <line x1="16" y1={EH-16} x2="16" y2={EH-36} stroke="var(--rose-soft)" strokeWidth="1"/>
+            <line x1="16"    y1="16"    x2="36"    y2="16"    stroke="var(--rose-soft)" strokeWidth="1"/>
+            <line x1="16"    y1="16"    x2="16"    y2="36"    stroke="var(--rose-soft)" strokeWidth="1"/>
+            <line x1={EW-16} y1="16"    x2={EW-36} y2="16"    stroke="var(--rose-soft)" strokeWidth="1"/>
+            <line x1={EW-16} y1="16"    x2={EW-16} y2="36"    stroke="var(--rose-soft)" strokeWidth="1"/>
+            <line x1="16"    y1={EH-16} x2="36"    y2={EH-16} stroke="var(--rose-soft)" strokeWidth="1"/>
+            <line x1="16"    y1={EH-16} x2="16"    y2={EH-36} stroke="var(--rose-soft)" strokeWidth="1"/>
             <line x1={EW-16} y1={EH-16} x2={EW-36} y2={EH-16} stroke="var(--rose-soft)" strokeWidth="1"/>
             <line x1={EW-16} y1={EH-16} x2={EW-16} y2={EH-36} stroke="var(--rose-soft)" strokeWidth="1"/>
           </svg>
         </div>
 
-        {/* 편지지 — z-10, GSAP y로만 이동, 가로는 pixel left로 고정 */}
+        {/* 편지지 — GSAP: y/scale/opacity만 담당, 가로는 pixel left로 고정 */}
         <div
           ref={letterRef}
-          className="absolute bg-paper border border-line shadow-md text-center"
+          className="absolute bg-paper border border-line shadow-lg text-center"
           style={{
             width: LETTER_W,
             height: LETTER_H,
@@ -227,14 +231,12 @@ export default function EnvelopeIntro() {
           <p className="font-display italic text-gold text-sm mt-3">2027년 5월 1일</p>
         </div>
 
-        {/* 앞주머니 — 편지지 하단을 가려 "안에서 빠져나오는" 효과 */}
+        {/* 앞주머니 */}
         <div
           ref={pocketRef}
           className="absolute bg-card border-t border-line"
           style={{
-            bottom: 0,
-            left: 0,
-            right: 0,
+            bottom: 0, left: 0, right: 0,
             height: EH - FLAP_H,
             zIndex: 20,
             borderLeft: "1px solid var(--line)",
@@ -250,42 +252,23 @@ export default function EnvelopeIntro() {
           </div>
         </div>
 
-        {/* 플랩 — 삼각형, GSAP rotateX로 열림, backfaceVisibility:hidden으로 뒤집히면 사라짐 */}
+        {/* 플랩 — 삼각형, GSAP rotateX로 열림 */}
         <div
           ref={flapRef}
           className="absolute bg-card border border-line"
           style={{
-            top: 0,
-            left: 0,
-            right: 0,
+            top: 0, left: 0, right: 0,
             height: FLAP_H,
             zIndex: 30,
             clipPath: "polygon(0 0, 100% 0, 50% 100%)",
             backfaceVisibility: "hidden",
           }}
         >
-          {/* 왁스 씰 */}
           <div
             className="absolute rounded-full bg-rose-soft border border-rose/30 flex items-center justify-center"
             style={{ width: 28, height: 28, bottom: 4, left: "50%", transform: "translateX(-50%)" }}
           >
             <span className="text-rose" style={{ fontSize: 12 }}>♡</span>
-          </div>
-        </div>
-      </div>
-
-      {/* ── 줌인 편지지 — flex center로 가로 중앙 보장 (GSAP은 scale만 담당) ── */}
-      <div
-        className="absolute inset-0 flex items-center justify-center"
-        style={{ zIndex: 40, pointerEvents: "none" }}
-      >
-        <div ref={zoomedWrapRef} style={{ width: 256, pointerEvents: "auto" }}>
-          <div className="bg-paper border border-line shadow-xl rounded-sm px-8 py-10 text-center">
-            <p className="font-display italic text-gold text-xs tracking-[0.3em] mb-4">— ✦ —</p>
-            <p className="font-serif text-xl text-ink-bright tracking-widest leading-relaxed">
-              결혼식에<br />초대합니다
-            </p>
-            <p className="font-display italic text-gold text-base mt-4">2027년 5월 1일</p>
           </div>
         </div>
       </div>
