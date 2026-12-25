@@ -40,16 +40,35 @@ export default function EnvelopeIntro() {
   }, [visible]);
 
   function handleDone() {
+    if (stage === "done") return;
     setStage("done");
     sessionStorage.setItem(SESSION_KEY, "1");
     document.body.style.overflow = "";
     setTimeout(() => setVisible(false), 500);
   }
 
+  // arrow 단계에서 wheel / touchmove / 키보드로도 종료
+  useEffect(() => {
+    if (stage !== "arrow") return;
+    const dismiss = () => handleDone();
+    window.addEventListener("wheel", dismiss, { passive: true, once: true });
+    window.addEventListener("touchmove", dismiss, { passive: true, once: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (["ArrowDown", "PageDown", " "].includes(e.key)) dismiss();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("wheel", dismiss);
+      window.removeEventListener("touchmove", dismiss);
+      window.removeEventListener("keydown", onKey);
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage]);
+
   function handleSwipe(e: React.TouchEvent) {
     const startY = e.changedTouches[0].clientY;
     const onEnd = (ev: TouchEvent) => {
-      if (ev.changedTouches[0].clientY - startY > 40) handleDone();
+      if (Math.abs(ev.changedTouches[0].clientY - startY) > 30) handleDone();
       document.removeEventListener("touchend", onEnd);
     };
     document.addEventListener("touchend", onEnd);
@@ -169,6 +188,7 @@ export default function EnvelopeIntro() {
                 onClick={handleDone}
               >
                 <ChevronDown size={32} />
+                <span className="text-xs text-faint tracking-widest">아래로</span>
               </motion.div>
             )}
           </AnimatePresence>
