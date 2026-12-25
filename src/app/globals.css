@@ -61,10 +61,11 @@ body::before {
 .rv.d3 { transition-delay: 0.36s; }
 
 @keyframes petalFall {
-  0%   { transform: translateY(-5vh) translateX(0) rotate(0deg); opacity: 0; }
-  10%  { opacity: var(--petal-opacity, 0.4); }
-  90%  { opacity: var(--petal-opacity, 0.4); }
-  100% { transform: translateY(110vh) translateX(var(--drift, 80px)) rotate(360deg); opacity: 0; }
+  0%   { transform: translateY(-5vh) translateX(0px) rotate(0deg) rotateY(0deg); opacity: 0; }
+  8%   { opacity: var(--petal-opacity, 0.7); }
+  45%  { transform: translateY(50vh) translateX(calc(var(--drift, 80px) * -0.3)) rotate(150deg) rotateY(90deg); }
+  92%  { opacity: var(--petal-opacity, 0.7); }
+  100% { transform: translateY(110vh) translateX(var(--drift, 80px)) rotate(var(--rot, 360deg)) rotateY(360deg); opacity: 0; }
 }
 
 .hide-petals #petal-layer {
