@@ -129,24 +129,28 @@ export default function EnvelopeIntro() {
             )}
           </AnimatePresence>
 
-          {/* 편지지 — 단일 연속 요소: letter-rise → zoom 상태를 animate 변경으로만 처리 */}
+          {/* 편지지 — 가로 정렬은 부모 flex에 위임, Framer Motion은 y/scale만 담당 */}
           <AnimatePresence>
             {letterShown && (
-              <motion.div
-                key="letter"
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-64"
-                initial={{ y: 160, scale: 0.6, opacity: 0 }}
-                animate={letterAnimate}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              <div
+                key="letter-wrapper"
+                className="absolute inset-0 flex items-center justify-center z-30 pointer-events-none"
               >
-                <div className="bg-paper border border-line shadow-xl rounded-sm px-6 py-8 text-center">
-                  <p className="font-display italic text-gold text-xs tracking-[0.3em] mb-3">— ✦ —</p>
-                  <p className="font-serif text-lg text-ink-bright tracking-widest leading-relaxed">
-                    결혼식에<br />초대합니다
-                  </p>
-                  <p className="font-display italic text-gold text-sm mt-3">2027년 5월 1일</p>
-                </div>
-              </motion.div>
+                <motion.div
+                  className="w-64 pointer-events-auto"
+                  initial={{ y: 160, scale: 0.6, opacity: 0 }}
+                  animate={letterAnimate}
+                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="bg-paper border border-line shadow-xl rounded-sm px-6 py-8 text-center">
+                    <p className="font-display italic text-gold text-xs tracking-[0.3em] mb-3">— ✦ —</p>
+                    <p className="font-serif text-lg text-ink-bright tracking-widest leading-relaxed">
+                      결혼식에<br />초대합니다
+                    </p>
+                    <p className="font-display italic text-gold text-sm mt-3">2027년 5월 1일</p>
+                  </div>
+                </motion.div>
+              </div>
             )}
           </AnimatePresence>
 
