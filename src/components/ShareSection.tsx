@@ -115,10 +115,16 @@ export default function ShareSection() {
             </button>
           </RevealWrapper>
 
-          <RevealWrapper delay={3} className="mt-10">
+          <RevealWrapper delay={3} className="mt-10 space-y-3">
             <p className="text-faint text-xs font-display italic">
               배동연 ♥ 주수민 · 2027.05.01
             </p>
+            <a
+              href="/en"
+              className="inline-flex items-center gap-1.5 text-xs text-soft hover:text-rose transition-colors border border-line rounded-full px-4 py-1.5"
+            >
+              🌍 English Invitation
+            </a>
           </RevealWrapper>
         </div>
       </section>

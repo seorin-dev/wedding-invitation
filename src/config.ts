@@ -23,4 +23,5 @@ export const config = {
   ],
   bgmUrl: "/bgm.mp3",
   paperSoundUrl: "", // set to "/sounds/paper.mp3" to enable file playback
+  afterPartyTime: "", // e.g. "3:00 PM" — leave empty to show "Details to follow"
 };

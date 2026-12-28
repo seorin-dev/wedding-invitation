@@ -37,7 +37,17 @@ create table if not exists rsvp (
   meal boolean,
   guest_count integer default 1,
   message text,
+  source text default 'ko',   -- 'ko' | 'en'
+  after_party text,            -- 'yes' | 'no' | 'unsure' (en only)
+  accommodation boolean,       -- (en only)
+  dietary text,                -- dietary restrictions (en only)
   created_at timestamptz default now()
 );
 alter table rsvp enable row level security;
 create policy "anyone can insert" on rsvp for insert with check (true);
+
+-- 기존 테이블에 컬럼 추가 시:
+-- alter table rsvp add column if not exists source text default 'ko';
+-- alter table rsvp add column if not exists after_party text;
+-- alter table rsvp add column if not exists accommodation boolean;
+-- alter table rsvp add column if not exists dietary text;

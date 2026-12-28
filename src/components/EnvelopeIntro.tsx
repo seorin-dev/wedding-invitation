@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import gsap from "gsap";
 import { config } from "@/config";
 
-const SESSION_KEY = "envelope-opened";
+const SESSION_KEY_DEFAULT = "envelope-opened";
 
 // 봉투 치수
 const EW = 288;
@@ -61,7 +61,12 @@ async function playPaperSound() {
   }
 }
 
-export default function EnvelopeIntro() {
+interface Props {
+  sessionKey?: string;
+  lang?: "ko" | "en";
+}
+
+export default function EnvelopeIntro({ sessionKey = SESSION_KEY_DEFAULT, lang = "ko" }: Props) {
   const [visible, setVisible] = useState(false);
   const [showArrow, setShowArrow] = useState(false);
 
@@ -79,10 +84,10 @@ export default function EnvelopeIntro() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (sessionStorage.getItem(SESSION_KEY)) return;
+    if (sessionStorage.getItem(sessionKey)) return;
     setVisible(true);
     document.body.style.overflow = "hidden";
-  }, []);
+  }, [sessionKey]);
 
   useEffect(() => {
     if (!visible || startedRef.current) return;
@@ -155,13 +160,13 @@ export default function EnvelopeIntro() {
       window.removeEventListener("keydown", onKey);
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showArrow]);
+  }, [showArrow, sessionKey]);
 
   function handleDone() {
     if (isDoneRef.current) return;
     isDoneRef.current = true;
     tlRef.current?.kill();
-    sessionStorage.setItem(SESSION_KEY, "1");
+    sessionStorage.setItem(sessionKey, "1");
     document.body.style.overflow = "";
     gsap.to(overlayRef.current, {
       opacity: 0, duration: 0.4,
@@ -225,10 +230,21 @@ export default function EnvelopeIntro() {
           }}
         >
           <p className="font-display italic text-gold text-xs tracking-[0.3em] mb-3">— ✦ —</p>
-          <p className="font-serif text-base text-ink-bright tracking-widest leading-relaxed">
-            결혼식에<br />초대합니다
-          </p>
-          <p className="font-display italic text-gold text-sm mt-3">2027년 5월 1일</p>
+          {lang === "en" ? (
+            <>
+              <p className="font-serif text-base text-ink-bright tracking-widest leading-relaxed">
+                You are<br />cordially invited
+              </p>
+              <p className="font-display italic text-gold text-sm mt-3">May 1, 2027</p>
+            </>
+          ) : (
+            <>
+              <p className="font-serif text-base text-ink-bright tracking-widest leading-relaxed">
+                결혼식에<br />초대합니다
+              </p>
+              <p className="font-display italic text-gold text-sm mt-3">2027년 5월 1일</p>
+            </>
+          )}
         </div>
 
         {/* 앞주머니 */}
@@ -247,8 +263,17 @@ export default function EnvelopeIntro() {
         >
           <div className="h-full flex flex-col items-center justify-center">
             <p className="font-display italic text-soft text-xs">To.</p>
-            <p className="font-serif text-ink-bright text-sm tracking-widest mt-1">소중한 당신께</p>
-            <p className="text-soft text-xs mt-2">배동연 · 주수민 드림</p>
+            {lang === "en" ? (
+              <>
+                <p className="font-serif text-ink-bright text-sm tracking-widest mt-1">Our Dear Friend</p>
+                <p className="text-soft text-xs mt-2">Baedong-Yeon & Susmin</p>
+              </>
+            ) : (
+              <>
+                <p className="font-serif text-ink-bright text-sm tracking-widest mt-1">소중한 당신께</p>
+                <p className="text-soft text-xs mt-2">배동연 · 주수민 드림</p>
+              </>
+            )}
           </div>
         </div>
 
@@ -281,7 +306,7 @@ export default function EnvelopeIntro() {
         onClick={handleDone}
       >
         <ChevronDown size={32} />
-        <span className="text-xs text-faint tracking-widest">아래로</span>
+        <span className="text-xs text-faint tracking-widest">{lang === "en" ? "scroll" : "아래로"}</span>
       </div>
     </div>
   );
