@@ -20,9 +20,15 @@ export default function ScheduleSectionEn() {
       description: `${config.wedding.venueName}\n${config.wedding.venueDetail}`,
     },
     {
-      time: "12:30 PM",
+      time: "2:30 PM (approx.)",
+      title: "Group Photos (원판사진)",
+      description:
+        "Right after the ceremony, group photos are taken — family first, then friends. Please stay nearby; you will be called by name or group!",
+    },
+    {
+      time: "3:00 PM (approx.)",
       description: "Buffet reception — enjoy food, drinks, and time with the couple",
-      title: "Reception & Meal",
+      title: "Reception & Buffet",
     },
     {
       time: afterPartyTime,

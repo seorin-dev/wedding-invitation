@@ -13,6 +13,12 @@ const GUIDE_ITEMS = [
       "Korean wedding ceremonies are typically brief — around 20–30 minutes. The couple exchange vows and bows before family and guests. Photography is warmly welcomed, so feel free to capture the moment.",
   },
   {
+    icon: "📸",
+    title: "After the Ceremony — What to Expect",
+    content:
+      "Here is what happens right after the ceremony:\n\n🎊 Ceremony (20–30 min) — The wedding ceremony.\n\n📸 Group Photos (원판사진) — Immediately after the ceremony, group photos are taken in order: family members first, then friends. You will be called by name or group — please stay nearby so you don't miss your turn!\n\n🍽️ Reception Meal — Once photos are done, everyone is invited to the buffet reception. Eat, mingle, and enjoy!",
+  },
+  {
     icon: "💌",
     title: "Monetary Gifts (축의금)",
     content:
@@ -80,7 +86,7 @@ function GuideItem({ icon, title, content }: { icon: string; title: string; cont
             transition={{ duration: 0.25 }}
             className="overflow-hidden"
           >
-            <div className="px-5 pb-4 pt-3 text-sm text-soft leading-relaxed border-t border-line-soft">
+            <div className="px-5 pb-4 pt-3 text-sm text-soft leading-relaxed border-t border-line-soft whitespace-pre-line">
               {content}
             </div>
           </motion.div>
