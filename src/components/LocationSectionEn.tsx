@@ -26,7 +26,7 @@ declare global {
 
 export default function LocationSectionEn() {
   const mapRef = useRef<HTMLDivElement>(null);
-  const { venueName, venueAddress, venueDetail, lat, lng } = config.wedding;
+  const { venueName, venueNameEn, venueAddressEn, venueDetailEn, lat, lng } = config.wedding;
   const hasKakaoKey = !!config.kakaoApiKey;
 
   useEffect(() => {
@@ -40,11 +40,11 @@ export default function LocationSectionEn() {
       const marker = new window.kakao.maps.Marker({ position: center });
       marker.setMap(map);
       const infoWindow = new window.kakao.maps.InfoWindow({
-        content: `<div style="padding:6px 10px;font-size:13px;color:#433e35;">${venueName}</div>`,
+        content: `<div style="padding:6px 10px;font-size:13px;color:#433e35;">${venueNameEn}</div>`,
       });
       infoWindow.open(map, marker);
     });
-  }, [hasKakaoKey, lat, lng, venueName]);
+  }, [hasKakaoKey, lat, lng, venueNameEn]);
 
   const googleMapsUrl = `https://maps.google.com/maps?q=${lat},${lng}`;
   const appleMapsUrl = `https://maps.apple.com/?q=${encodeURIComponent(venueName)}&ll=${lat},${lng}`;
@@ -79,9 +79,9 @@ export default function LocationSectionEn() {
           </RevealWrapper>
 
           <RevealWrapper delay={2} className="text-center mb-6">
-            <p className="font-serif text-ink-bright font-normal text-lg tracking-wide">{venueName}</p>
-            <p className="text-soft text-sm mt-1">{venueAddress}</p>
-            <p className="text-faint text-sm">{venueDetail}</p>
+            <p className="font-serif text-ink-bright font-normal text-lg tracking-wide">{venueNameEn}</p>
+            <p className="text-soft text-sm mt-1">{venueAddressEn}</p>
+            <p className="text-faint text-sm">{venueDetailEn}</p>
           </RevealWrapper>
 
           <RevealWrapper delay={3} className="flex gap-2 justify-center flex-wrap">

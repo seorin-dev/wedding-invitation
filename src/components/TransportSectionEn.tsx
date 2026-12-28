@@ -9,39 +9,34 @@ const ITEMS = [
   {
     title: "By Subway",
     icon: "🚇",
-    content: `Take Line OO to [Station Name] Station, Exit O.
-The venue is a 5-minute walk from the station exit.
-Follow signs for [Venue Name] or use the map link above.`,
+    content: `Line 1 & Line 2 Sindorim Station, Exit 1 → 5 min walk
+Operated by Seoul Metro`,
   },
   {
     title: "By Bus",
     icon: "🚌",
-    content: `Bus routes OO, OO, and OO stop at [Stop Name] bus stop.
-From the stop, the venue is a 3-minute walk.`,
+    content: `Get off at Sindorim Station Bus Transfer Center
+Bus routes: 160, 503, 750 (and others)`,
   },
   {
-    title: "By Taxi / Ride Share",
-    icon: "🚕",
-    content: `Taxis are widely available in Seoul and very affordable.
-Apps: Kakao T (카카오T) is the most popular ride-hailing app.
-Show the driver the venue name: ${"웨딩홀 이름"} or share your Google Maps destination.`,
-  },
-  {
-    title: "Parking",
+    title: "By Car / Parking",
     icon: "🚗",
-    content: `On-site parking is available (3 hours complimentary).
-Collect your parking voucher from the information desk on Floor 1.
-Due to limited space, we encourage using public transport where possible.`,
+    content: `Underground parking available at the hotel (paid)
+Navigation: search "Ramada Seoul Sindorim"
+Address: 11 Sindorim-ro, Guro-gu, Seoul`,
   },
   {
-    title: "From the Airport",
-    icon: "✈️",
-    content: `From Incheon International Airport (ICN):
-• AREX Express Train → Seoul Station → Subway/Taxi (~1 hr)
-• Airport Bus → City Center (~1–1.5 hrs depending on traffic)
-
-From Gimpo Airport (GMP):
-• Line 9 or Gimpo Gold Line → Transfer to destination (~40–50 min)`,
+    title: "Hotel Shuttle Bus",
+    icon: "🚐",
+    content: `Shuttle service available between Sindorim Station and the hotel
+Please check with the venue for schedule details.`,
+  },
+  {
+    title: "By Taxi",
+    icon: "🚕",
+    content: `Tell the driver: "라마다 신도림 호텔" (Ramada Sindorim Hotel)
+From Gimpo Airport: approx. 20 min
+From Incheon Airport: approx. 60 min`,
   },
 ];
 
