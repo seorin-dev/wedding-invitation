@@ -161,7 +161,7 @@ export default function RsvpSectionEn() {
             {form.attending !== "no" && (
               <>
                 <ToggleGroup
-                  label="After party?"
+                  label="We're considering hosting an after-party — would you be interested?"
                   value={form.afterParty}
                   onChange={(v) => setForm((f) => ({ ...f, afterParty: v as ToggleValue }))}
                   options={[

@@ -22,7 +22,7 @@ const GUIDE_ITEMS = [
     icon: "💌",
     title: "Monetary Gifts (축의금)",
     content:
-      "In Korea, cash gifts are the custom — no need to bring wrapped presents. You can place your gift in a designated envelope at the gift desk (축의금 접수대) near the entrance. A typical amount for friends is ₩50,000–₩100,000.",
+      "In Korea, cash gifts are the custom — no need to bring wrapped presents. A typical amount is around ₩100,000 (approximately $75 USD). Gift envelopes are accepted at the entrance. You can place your gift in a designated envelope at the gift desk (축의금 접수대) near the entrance.",
   },
   {
     icon: "👗",
