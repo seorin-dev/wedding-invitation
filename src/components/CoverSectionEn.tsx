@@ -50,7 +50,7 @@ export default function CoverSectionEn() {
           className="mb-8 border border-line py-8 px-6"
         >
           <h1 className="font-serif text-2xl font-normal tracking-[0.1em] text-ink-bright">
-            Baedong-Yeon
+            Bae Dongyeon
             <span className="block text-rose my-2 text-xl">♥</span>
             Ju Sumin
           </h1>

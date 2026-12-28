@@ -18,7 +18,7 @@ export default function ShareSectionEn() {
   function shareNative() {
     if (typeof navigator !== "undefined" && navigator.share) {
       navigator.share({
-        title: `You're invited — Baedong-Yeon & Ju Sumin's Wedding`,
+        title: `You're invited — Bae Dongyeon & Ju Sumin's Wedding`,
         text: `May 1, 2027 · ${config.wedding.venueName}, Seoul`,
         url: window.location.href,
       }).catch(() => {});
@@ -58,7 +58,7 @@ export default function ShareSectionEn() {
 
         <RevealWrapper delay={3} className="mt-10 space-y-3">
           <p className="text-faint text-xs font-display italic">
-            Baedong-Yeon ♥ Ju Sumin · 2027.05.01
+            Bae Dongyeon ♥ Ju Sumin · 2027.05.01
           </p>
           <a
             href="/"

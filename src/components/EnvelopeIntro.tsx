@@ -266,7 +266,7 @@ export default function EnvelopeIntro({ sessionKey = SESSION_KEY_DEFAULT, lang =
             {lang === "en" ? (
               <>
                 <p className="font-serif text-ink-bright text-sm tracking-widest mt-1">Our Dear Friend</p>
-                <p className="text-soft text-xs mt-2">Baedong-Yeon & Ju Sumin</p>
+                <p className="text-soft text-xs mt-2">Bae Dongyeon & Ju Sumin</p>
               </>
             ) : (
               <>

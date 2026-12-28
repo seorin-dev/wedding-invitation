@@ -48,7 +48,7 @@ export default function LocationSection() {
   }, [hasKakaoKey, lat, lng, venueName]);
 
   const kakaoMapUrl = `https://map.kakao.com/link/to/${encodeURIComponent(venueName)},${lat},${lng}`;
-  const naverMapUrl = `https://map.naver.com/p/directions/-/-/-/car?c=${lng},${lat},15,0,0,0,dh`;
+  const naverMapUrl = config.naverMapsUrl || `https://map.naver.com/p/directions/-/-/-/car?c=${lng},${lat},15,0,0,0,dh`;
   const tmapUrl = `https://apis.openapi.sk.com/tmap/app/routes?appKey=&goalname=${encodeURIComponent(venueName)}&goalx=${lng}&goaly=${lat}`;
 
   return (

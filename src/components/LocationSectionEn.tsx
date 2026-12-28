@@ -46,9 +46,9 @@ export default function LocationSectionEn() {
     });
   }, [hasKakaoKey, lat, lng, venueNameEn]);
 
-  const googleMapsUrl = `https://maps.google.com/maps?q=${lat},${lng}`;
+  const googleMapsUrl = config.googleMapsUrl || `https://maps.google.com/maps?q=${lat},${lng}`;
   const appleMapsUrl = `https://maps.apple.com/?q=${encodeURIComponent(venueName)}&ll=${lat},${lng}`;
-  const naverMapUrl = `https://map.naver.com/p/directions/-/-/-/car?c=${lng},${lat},15,0,0,0,dh`;
+  const naverMapUrl = config.naverMapsUrl || `https://map.naver.com/p/directions/-/-/-/car?c=${lng},${lat},15,0,0,0,dh`;
 
   return (
     <>
