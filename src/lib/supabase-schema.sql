@@ -3,8 +3,12 @@ create table if not exists guest_messages (
   id bigserial primary key,
   name text not null,
   message text not null,
+  password_hash text,           -- btoa(4자리 비밀번호), 삭제 인증용
   created_at timestamptz default now()
 );
+
+-- 기존 테이블에 컬럼 추가 시:
+-- alter table guest_messages add column if not exists password_hash text;
 alter table guest_messages enable row level security;
 create policy "anyone can read" on guest_messages for select using (true);
 create policy "anyone can insert" on guest_messages for insert with check (true);

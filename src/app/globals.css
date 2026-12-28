@@ -83,6 +83,19 @@ body::before {
   #petal-layer > svg:nth-child(n+14) { display: none; }
 }
 
+/* Ken Burns 커버 효과 */
+@keyframes kenBurns {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ken-burns {
+    animation: kenBurns 15s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
 .envelope-scene { perspective: 1800px; }
 .envelope-card {
   transform-style: preserve-3d;
