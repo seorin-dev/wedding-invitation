@@ -52,7 +52,7 @@ export default function CoverSectionEn() {
           <h1 className="font-serif text-2xl font-normal tracking-[0.1em] text-ink-bright">
             Baedong-Yeon
             <span className="block text-rose my-2 text-xl">♥</span>
-            Susmin Joo
+            Ju Sumin
           </h1>
         </motion.div>
 

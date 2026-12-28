@@ -12,7 +12,7 @@ function downloadVCard(name: string, phone: string) {
     "VERSION:3.0",
     `FN:${name}`,
     `TEL;TYPE=CELL:${phone}`,
-    `NOTE:Baedong-Yeon & Susmin Wedding — May 1, 2027`,
+    `NOTE:Baedong-Yeon & Ju Sumin Wedding — May 1, 2027`,
     "END:VCARD",
   ].join("\r\n");
 

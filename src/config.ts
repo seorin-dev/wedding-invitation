@@ -1,6 +1,6 @@
 export const config = {
-  groom: { name: "배동연", phone: "010-7317-0103", father: "배OO", mother: "김OO" },
-  bride: { name: "주수민", phone: "010-3974-7105", father: "주OO", mother: "이OO" },
+  groom: { name: "배동연", phone: "010-7317-0103", father: "배선봉", mother: "조정옥" },
+  bride: { name: "주수민", phone: "010-3974-7105", father: "주영호", mother: "김미현" },
   wedding: {
     date: "2027-05-01",
     time: "14:00",

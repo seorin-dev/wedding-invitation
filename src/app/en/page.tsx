@@ -13,7 +13,7 @@ import ContactSectionEn from "@/components/ContactSectionEn";
 import ShareSectionEn from "@/components/ShareSectionEn";
 
 export const metadata = {
-  title: "You're Invited — Baedong-Yeon & Susmin's Wedding",
+  title: "You're Invited — Baedong-Yeon & Ju Sumin's Wedding",
   description: "Join us to celebrate our wedding on May 1, 2027.",
 };
 

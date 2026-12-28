@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 import RevealWrapper from "@/components/ui/RevealWrapper";
 
-const ITEMS = [
+const ACCORDION_ITEMS = [
   {
     title: "By Subway",
     icon: "🚇",
@@ -21,15 +21,10 @@ Bus routes: 160, 503, 750 (and others)`,
   {
     title: "By Car / Parking",
     icon: "🚗",
-    content: `Underground parking available at the hotel (paid)
+    content: `Hotel underground parking available
+First 90 minutes free, then ₩4,000 per hour
 Navigation: search "Ramada Seoul Sindorim"
 Address: 11 Sindorim-ro, Guro-gu, Seoul`,
-  },
-  {
-    title: "Hotel Shuttle Bus",
-    icon: "🚐",
-    content: `Shuttle service available between Sindorim Station and the hotel
-Please check with the venue for schedule details.`,
   },
   {
     title: "By Taxi",
@@ -83,7 +78,19 @@ export default function TransportSectionEn() {
         <SectionHeader en="Directions" ko="Getting There" />
 
         <RevealWrapper delay={1} className="mt-8 space-y-3">
-          {ITEMS.map((item) => (
+          {/* Hotel Shuttle Bus — always visible */}
+          <div className="border border-line rounded-sm overflow-hidden">
+            <div className="px-5 py-4 text-ink">
+              <span className="font-serif tracking-wide text-sm">🚐 Hotel Shuttle Bus</span>
+            </div>
+            <div className="px-5 pb-4 text-sm text-soft whitespace-pre-line leading-relaxed border-t border-line-soft pt-3">
+              {`Exit Sindorim Station via Exit 1
+Walk straight up the stairs in the same direction — you will see a main road
+The yellow shuttle bus is parked to the right of the crosswalk`}
+            </div>
+          </div>
+
+          {ACCORDION_ITEMS.map((item) => (
             <AccordionItem key={item.title} {...item} />
           ))}
         </RevealWrapper>

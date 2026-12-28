@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 import RevealWrapper from "@/components/ui/RevealWrapper";
 
-const ITEMS = [
+const ACCORDION_ITEMS = [
   {
     title: "지하철",
     icon: "🚇",
@@ -21,14 +21,9 @@ const ITEMS = [
   {
     title: "자가용 / 주차",
     icon: "🚗",
-    content: `호텔 지하주차장 이용 가능 (유료)
+    content: `호텔 지하주차장 이용 가능
+1시간 30분 무료, 이후 1시간당 4,000원
 내비게이션: "라마다 신도림 호텔" 검색`,
-  },
-  {
-    title: "호텔 셔틀버스",
-    icon: "🚐",
-    content: `신도림역 ↔ 라마다 호텔 셔틀버스 운행
-자세한 시간은 식장 측 안내를 확인해 주세요.`,
   },
 ];
 
@@ -75,7 +70,19 @@ export default function TransportSection() {
         <SectionHeader en="Transport" ko="교통 안내" />
 
         <RevealWrapper delay={1} className="mt-8 space-y-3">
-          {ITEMS.map((item) => (
+          {/* 셔틀버스 — 항상 열린 상태 */}
+          <div className="border border-line rounded-sm overflow-hidden">
+            <div className="px-5 py-4 text-ink">
+              <span className="font-serif tracking-wide">🚐 호텔 셔틀버스</span>
+            </div>
+            <div className="px-5 pb-4 text-sm text-soft whitespace-pre-line leading-relaxed border-t border-line-soft pt-3">
+              {`신도림역 1번 출구로 나오면 횡단보도 앞에 노란 셔틀버스 대기
+1번 출구 나온 방향 그대로 계단을 올라가면 큰 도로가 보이고,
+횡단보도 오른쪽에 버스 정차`}
+            </div>
+          </div>
+
+          {ACCORDION_ITEMS.map((item) => (
             <AccordionItem key={item.title} {...item} />
           ))}
         </RevealWrapper>
