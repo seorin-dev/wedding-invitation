@@ -49,7 +49,7 @@ export default function LocationSection() {
 
   const kakaoMapUrl = `https://map.kakao.com/link/to/${encodeURIComponent(venueName)},${lat},${lng}`;
   const naverMapUrl = config.naverMapsUrl || `https://map.naver.com/p/directions/-/-/-/car?c=${lng},${lat},15,0,0,0,dh`;
-  const tmapUrl = `https://apis.openapi.sk.com/tmap/app/routes?appKey=&goalname=${encodeURIComponent(venueName)}&goalx=${lng}&goaly=${lat}`;
+  const tmapUrl = `tmap://route?goalname=${encodeURIComponent(venueName)}&goalx=${lng}&goaly=${lat}`;
 
   return (
     <>
