@@ -14,8 +14,8 @@ export const config = {
     lng: 126.8894,
   },
   accounts: [
-    { owner: "신랑 배동연", bank: "은행명", number: "000-0000-0000", kakaoPayUrl: "", tossUrl: "" },
-    { owner: "신부 주수민", bank: "은행명", number: "000-0000-0000", kakaoPayUrl: "", tossUrl: "" },
+    { owner: "groom", bank: "신한은행", number: "110-337-681625", name: "배동연", kakaoPayUrl: "", tossUrl: "" },
+    { owner: "bride", bank: "우리은행", number: "1002-757-438411", name: "주수민", kakaoPayUrl: "", tossUrl: "" },
   ],
   greetingMessage: "저희 두 사람이 사랑으로 하나가 되는 날\n함께 자리해 주시면 감사하겠습니다.",
   kakaoApiKey: process.env.NEXT_PUBLIC_KAKAO_API_KEY ?? "",

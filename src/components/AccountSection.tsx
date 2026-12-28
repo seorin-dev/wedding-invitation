@@ -13,13 +13,13 @@ const GROUPS = [
     key: "groom",
     label: "신랑측",
     sub: config.groom.name,
-    accounts: config.accounts.filter((a) => a.owner.includes("신랑")),
+    accounts: config.accounts.filter((a) => a.owner === "groom"),
   },
   {
     key: "bride",
     label: "신부측",
     sub: config.bride.name,
-    accounts: config.accounts.filter((a) => a.owner.includes("신부")),
+    accounts: config.accounts.filter((a) => a.owner === "bride"),
   },
 ].filter((g) => g.accounts.length > 0);
 
@@ -82,7 +82,7 @@ export default function AccountSection() {
                         {group.accounts.map((acc, i) => (
                           <div key={i}>
                             <p className="font-serif text-ink-bright text-sm tracking-wide">
-                              {acc.owner}
+                              {acc.name}
                             </p>
                             <p className="text-soft text-sm mt-0.5 mb-3 font-mono tracking-wider">
                               {acc.bank} · {acc.number}
