@@ -27,6 +27,17 @@ interface GuestMessage {
   created_at: string;
 }
 
+function uploaderName(path: string): string {
+  const file = path.split("/").pop() ?? path;
+  const idx = file.indexOf("__");
+  if (idx <= 0) return "";
+  try {
+    return decodeURIComponent(file.slice(0, idx));
+  } catch {
+    return file.slice(0, idx);
+  }
+}
+
 type AdminState = "login" | "main";
 type TabType = "photos" | "rsvp" | "guestbook";
 type RsvpFilter = "all" | "yes" | "maybe" | "no";
@@ -292,6 +303,11 @@ export default function AdminPage() {
                     >
                       <img src={photo.signedUrl} alt="" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-ink opacity-0 group-hover:opacity-30 transition-opacity" />
+                      {uploaderName(photo.name) && (
+                        <span className="absolute top-1 left-1 bg-ink/70 text-paper text-[10px] px-1.5 py-0.5 rounded-sm max-w-[90%] truncate">
+                          {uploaderName(photo.name)}
+                        </span>
+                      )}
                       <button
                         onClick={(e) => {
                           e.stopPropagation();

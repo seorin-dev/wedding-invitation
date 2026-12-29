@@ -13,7 +13,6 @@ import RsvpSection from "@/components/RsvpSection";
 import GuestBookSection from "@/components/GuestBookSection";
 import PhotoUploadSection from "@/components/PhotoUploadSection";
 import AccountSection from "@/components/AccountSection";
-import ContactSection from "@/components/ContactSection";
 import ShareSection from "@/components/ShareSection";
 import SectionDivider from "@/components/ui/SectionDivider";
 
@@ -47,8 +46,6 @@ export default function Home() {
           <PhotoUploadSection />
           <SectionDivider />
           <AccountSection />
-          <SectionDivider />
-          <ContactSection />
           <SectionDivider />
           <ShareSection />
         </div>

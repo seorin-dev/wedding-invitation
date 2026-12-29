@@ -16,6 +16,7 @@ const MAX_FILES = 10;
 
 export default function PhotoUploadSection() {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [name, setName] = useState("");
   const [previews, setPreviews] = useState<PreviewFile[]>([]);
   const [dragOver, setDragOver] = useState(false);
   const [uploadState, setUploadState] = useState<UploadState>("idle");
@@ -55,13 +56,14 @@ export default function PhotoUploadSection() {
   }
 
   async function handleUpload() {
-    if (!supabase || previews.length === 0) return;
+    if (!supabase || previews.length === 0 || name.trim() === "") return;
     setUploadState("uploading");
 
     const failed: string[] = [];
+    const guest = encodeURIComponent(name.trim());
     for (const { file } of previews) {
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const path = `${Date.now()}_${safeName}`;
+      const path = `${guest}__${Date.now()}_${safeName}`;
       const { error } = await supabase.storage
         .from("guest-photos")
         .upload(path, file, { cacheControl: "3600", upsert: false });
@@ -73,6 +75,7 @@ export default function PhotoUploadSection() {
 
     if (failed.length === 0) {
       setUploadState("success");
+      setName("");
       showToast("소중한 사진 감사해요 💕", "success");
     } else {
       setUploadState("error");
@@ -86,8 +89,11 @@ export default function PhotoUploadSection() {
         <SectionHeader en="Share Your Memories" ko="추억 남기기" />
 
         <RevealWrapper delay={1} className="mt-8">
-          <p className="text-soft text-sm text-center mb-6">
+          <p className="text-soft text-sm text-center mb-2">
             결혼식에서 찍은 사진을 공유해 주세요 🌸
+          </p>
+          <p className="text-rose text-sm text-center mb-6">
+            사진을 남겨주시면 사진을 골라서 선물을 드립니다 🎁
           </p>
 
           {!isSupabaseConfigured ? (
@@ -97,6 +103,15 @@ export default function PhotoUploadSection() {
             </div>
           ) : (
             <>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="성함 (누가 남긴 사진인지 구분돼요)"
+                maxLength={20}
+                className="w-full mb-3 bg-card border border-line rounded-sm px-4 py-2.5 text-sm text-ink placeholder:text-faint focus:border-rose focus:outline-none"
+              />
+
               <div
                 className={`border-2 border-dashed rounded-sm p-8 text-center cursor-pointer transition-colors ${
                   dragOver ? "border-rose bg-paper-deep" : "border-line hover:border-rose"
@@ -143,15 +158,20 @@ export default function PhotoUploadSection() {
               )}
 
               {previews.length > 0 && (
-                <button
-                  onClick={handleUpload}
-                  disabled={uploadState === "uploading"}
-                  className="mt-4 w-full border border-rose text-rose hover:bg-rose hover:text-card transition-colors py-2.5 text-sm tracking-widest disabled:opacity-60"
-                >
-                  {uploadState === "uploading"
-                    ? "업로드 중..."
-                    : `사진 ${previews.length}장 업로드`}
-                </button>
+                <>
+                  <button
+                    onClick={handleUpload}
+                    disabled={uploadState === "uploading" || name.trim() === ""}
+                    className="mt-4 w-full border border-rose text-rose hover:bg-rose hover:text-card transition-colors py-2.5 text-sm tracking-widest disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-rose"
+                  >
+                    {uploadState === "uploading"
+                      ? "업로드 중..."
+                      : `사진 ${previews.length}장 업로드`}
+                  </button>
+                  {name.trim() === "" && (
+                    <p className="text-faint text-xs text-center mt-2">성함을 입력하면 업로드할 수 있어요</p>
+                  )}
+                </>
               )}
             </>
           )}
