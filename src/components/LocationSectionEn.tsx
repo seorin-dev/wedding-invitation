@@ -68,12 +68,11 @@ export default function LocationSectionEn() {
               {hasKakaoKey ? (
                 <div ref={mapRef} className="w-full h-full" />
               ) : (
-                <div className="w-full h-full bg-paper-deep flex items-center justify-center">
-                  <div className="text-center text-soft">
-                    <p className="text-4xl mb-2">🗺️</p>
-                    <p className="text-sm">Map</p>
-                  </div>
-                </div>
+                <img
+                  src="/venue-map-en.svg"
+                  alt={`Map to ${venueNameEn}`}
+                  className="w-full h-full object-cover"
+                />
               )}
             </div>
           </RevealWrapper>
